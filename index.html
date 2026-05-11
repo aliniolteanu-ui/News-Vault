@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Picture Puzzle Studio | Custom Photo Puzzles</title>
+    <meta
+      name="description"
+      content="Order a personalized puzzle using your favorite picture. Upload your image, choose your puzzle size, and receive admin approval before production."
+    />
+    <meta name="theme-color" content="#3f3dff" />
+    <meta property="og:title" content="Picture Puzzle Studio" />
+    <meta property="og:description" content="Create custom picture puzzles with a simple customer account and admin approval workflow." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://example.com/" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Picture Puzzle Studio home">
+          <span class="brand-mark">🧩</span>
+          <span>Picture Puzzle Studio</span>
+        </a>
+        <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#order">Create order</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#admin">Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero section-pad">
+        <div class="hero-copy">
+          <p class="eyebrow">Custom gifts made personal</p>
+          <h1>Turn any approved photo into a keepsake puzzle.</h1>
+          <p>
+            Customers create an account, upload a favorite picture, and choose a puzzle size. You approve every picture in the admin panel before the order moves to production.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#auth">Create account</a>
+            <a class="button ghost" href="#admin">Admin review</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Sample puzzle order card">
+          <div class="puzzle-preview">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="card-label">Live workflow</p>
+            <h2>Upload → Review → Approve → Make</h2>
+            <p>Simple, clean, and easy to edit. Built with plain HTML, CSS, and JavaScript.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad split" id="how-it-works">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Designed for customer trust and admin control.</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <strong>1</strong>
+            <h3>Create an account</h3>
+            <p>Customers sign up with a name, email, and password. Demo data is stored locally for easy testing.</p>
+          </article>
+          <article>
+            <strong>2</strong>
+            <h3>Upload a photo</h3>
+            <p>They pick puzzle size, notes, and a photo they want printed on the puzzle.</p>
+          </article>
+          <article>
+            <strong>3</strong>
+            <h3>Admin approves</h3>
+            <p>You review the picture and approve or reject it before the order status changes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-pad" id="pricing">
+        <p class="eyebrow">Starter pricing</p>
+        <h2>Simple choices customers understand.</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Mini Memory</h3>
+            <p class="price">$24</p>
+            <p>120 pieces · 8x10 inches · great for kids and party gifts.</p>
+          </article>
+          <article class="price-card featured">
+            <h3>Family Favorite</h3>
+            <p class="price">$39</p>
+            <p>300 pieces · 11x14 inches · the most popular everyday gift.</p>
+          </article>
+          <article class="price-card">
+            <h3>Collector</h3>
+            <p class="price">$59</p>
+            <p>500 pieces · 16x20 inches · premium keepsake finish.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-pad app-grid" id="auth">
+        <div class="panel">
+          <p class="eyebrow">Customer access</p>
+          <h2>Create account or sign in</h2>
+          <form id="authForm" class="stacked-form">
+            <label>
+              Full name
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Puzzle" />
+            </label>
+            <label>
+              Email
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@example.com" />
+            </label>
+            <label>
+              Password
+              <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" />
+            </label>
+            <div class="button-row">
+              <button class="button primary" type="submit" data-auth-action="signup">Create account</button>
+              <button class="button secondary" type="submit" data-auth-action="signin">Sign in</button>
+            </div>
+          </form>
+          <p class="helper" id="authMessage" role="status"></p>
+        </div>
+
+        <div class="panel" id="order">
+          <p class="eyebrow">New order</p>
+          <h2>Build a picture puzzle</h2>
+          <form id="orderForm" class="stacked-form">
+            <label>
+              Puzzle size
+              <select id="puzzleSize" required>
+                <option value="Mini Memory - 120 pieces - $24">Mini Memory · 120 pieces · $24</option>
+                <option value="Family Favorite - 300 pieces - $39">Family Favorite · 300 pieces · $39</option>
+                <option value="Collector - 500 pieces - $59">Collector · 500 pieces · $59</option>
+              </select>
+            </label>
+            <label>
+              Upload picture
+              <input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp" required />
+            </label>
+            <label>
+              Notes for the maker
+              <textarea id="orderNotes" rows="4" placeholder="Crop request, gift message, deadline, or special instructions"></textarea>
+            </label>
+            <button class="button primary" type="submit">Submit for admin review</button>
+          </form>
+          <p class="helper" id="orderMessage" role="status"></p>
+        </div>
+      </section>
+
+      <section class="section-pad" id="dashboard">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Customer dashboard</p>
+            <h2>Your puzzle orders</h2>
+          </div>
+          <button class="button ghost" id="signOutButton" type="button">Sign out</button>
+        </div>
+        <div class="order-list" id="customerOrders"></div>
+      </section>
+
+      <section class="section-pad admin-zone" id="admin">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Admin control</p>
+            <h2>Review pictures before production</h2>
+          </div>
+          <form id="adminLoginForm" class="admin-login">
+            <input id="adminPassword" type="password" placeholder="Admin password" aria-label="Admin password" />
+            <button class="button secondary" type="submit">Unlock admin</button>
+          </form>
+        </div>
+        <p class="helper">Demo admin password: <strong>change-me-before-live</strong>. Change it in <code>assets/app.js</code> before publishing.</p>
+        <div class="admin-tools" id="adminTools" hidden>
+          <button class="button ghost" id="exportButton" type="button">Export orders JSON</button>
+          <button class="button danger" id="resetDemoButton" type="button">Reset demo data</button>
+        </div>
+        <div class="order-list" id="adminOrders"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Picture Puzzle Studio. Built to be clean, simple, and easy to edit.</p>
+      <a href="README.md">Owner docs</a>
+    </footer>
+
+    <template id="orderCardTemplate">
+      <article class="order-card">
+        <img class="order-image" alt="Uploaded puzzle preview" />
+        <div class="order-content">
+          <div class="order-topline">
+            <span class="status-pill"></span>
+            <small class="order-date"></small>
+          </div>
+          <h3></h3>
+          <p class="order-owner"></p>
+          <p class="order-notes"></p>
+          <div class="admin-actions"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>
