@@ -1,0 +1,18 @@
+{
+  "name": "picture-puzzle-studio",
+  "version": "1.0.0",
+  "description": "A simple custom picture puzzle ordering site with customer accounts and admin image approval workflow.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "check": "node --check assets/app.js"
+  },
+  "keywords": [
+    "custom puzzles",
+    "photo puzzles",
+    "admin review",
+    "static website"
+  ],
+  "author": "News Vault",
+  "license": "MIT"
+}
